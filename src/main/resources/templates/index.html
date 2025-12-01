@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.w3.org/1999/xhtml" lang="">
+<head>
+    <title>Task Manager</title>
+    <style>
+        body { font-family: Arial; background: #f2f2f2; }
+        table { width: 80%; margin: 30px auto; background: white; border-collapse: collapse; }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: center; }
+        a.btn { padding: 8px 15px; background: #2196F3; color: white; text-decoration: none; border-radius: 5px; }
+        a.delete { background: red; }
+        a.update { background: green; }
+        .top-btn { margin: 20px; display: block; text-align: center; }
+    </style>
+</head>
+<body>
+
+<a href="/add-task" class="btn top-btn">+ Add Task</a>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="t : ${tasks}">
+        <td th:text="${t.id}"></td>
+        <td th:text="${t.title}"></td>
+        <td th:text="${t.description}"></td>
+        <td th:text="${t.status}"></td>
+        <td>
+            <a th:href="@{'/edit/' + ${t.id}}" class="btn update">Update</a>
+            <a th:href="@{'/delete/' + ${t.id}}" class="btn delete">Delete</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

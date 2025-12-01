@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Update Task</title>
+</head>
+<body>
+<h2>Update Task</h2>
+<form method="post" th:action="@{'/update/' + ${task.id}}">
+    <input type="hidden" th:value="${task.id}" name="id">
+
+    Title: <input type="text" th:value="${task.title}" name="title"><br><br>
+
+    Description: <input type="text" th:value="${task.description}" name="description"><br><br>
+
+    Status:
+    <select name="status">
+        <option>Pending</option>
+        <option>Completed</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Update</button>
+</form>
+</body>
+</html>
